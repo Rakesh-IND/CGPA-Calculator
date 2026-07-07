@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA/CGPA Calculator — Anna University</title>
+  <meta name="description" content="Track your semester GPA and cumulative CGPA with the Anna University 10-point grading scale. Simulate future grades with the What-If mode.">
+
+  <!-- Google Fonts — Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════ Sticky Header ═══════ -->
+  <header id="app-header">
+    <div class="header-content">
+      <div class="app-brand">
+        <h1>GPA Calculator</h1>
+        <span class="subtitle">Anna University · 10-Point Scale</span>
+      </div>
+
+      <div class="cgpa-display">
+        <div class="cgpa-number number-animate" id="cgpa-value">0.00</div>
+        <div class="cgpa-label">CGPA</div>
+        <div class="cgpa-status status-none" id="cgpa-status"></div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat">
+          <span class="stat-value number-animate" id="total-credits">0</span>
+          <span class="stat-label">Credits</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value number-animate" id="total-semesters">0</span>
+          <span class="stat-label">Semesters</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════ Main Content ═══════ -->
+  <main>
+    <!-- Mode Toggle -->
+    <div class="mode-toggle" id="mode-toggle">
+      <button class="mode-btn active" data-mode="real" id="tab-real">📊 My Semesters</button>
+      <button class="mode-btn" data-mode="whatif" id="tab-whatif">🔮 What If</button>
+    </div>
+
+    <!-- ───── Real Semesters Section ───── -->
+    <section id="real-section">
+      <div id="semesters-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state">
+        <div class="empty-state-content">
+          <div class="empty-icon">📚</div>
+          <h2>Start Tracking Your GPA</h2>
+          <p>Add your first semester to begin calculating your CGPA across your engineering journey.</p>
+          <button class="btn btn-primary" id="empty-add-btn">+ Add Semester</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary hidden" id="add-semester-btn">+ Add Semester</button>
+    </section>
+
+    <!-- ───── What-If Section ───── -->
+    <section id="whatif-section" class="hidden">
+      <!-- Banner -->
+      <div class="whatif-banner">
+        <span class="whatif-badge">🔮 Simulation Mode</span>
+        <p>Add hypothetical future semesters to project your CGPA. This won't affect your saved data.</p>
+      </div>
+
+      <!-- Projected CGPA -->
+      <div class="projected-cgpa-card">
+        <div class="projected-label">Projected CGPA</div>
+        <div class="projected-value number-animate" id="projected-cgpa">0.00</div>
+        <div class="projected-breakdown">
+          <span>Real CGPA: <strong id="proj-real-cgpa">0.00</strong></span>
+          <span>·</span>
+          <span>Simulated: <strong id="proj-sim-count">0</strong> semesters</span>
+        </div>
+      </div>
+
+      <!-- Simulated Semester Cards -->
+      <div id="whatif-semesters-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <button class="btn btn-whatif" id="add-whatif-semester-btn">+ Add Simulated Semester</button>
+
+      <!-- Target CGPA Reverse Calculator -->
+      <div class="target-calculator-card">
+        <h3>🎯 Target CGPA Calculator</h3>
+        <p>Find out what average grade you need across your remaining semesters to reach your goal.</p>
+        <div class="target-inputs">
+          <div class="target-input-group">
+            <label for="target-cgpa-input">Target CGPA</label>
+            <input type="number" class="input-field" id="target-cgpa-input" min="0" max="10" step="0.01" placeholder="e.g. 8.50">
+          </div>
+          <div class="target-input-group">
+            <label for="remaining-credits-input">Remaining Credits</label>
+            <input type="number" class="input-field" id="remaining-credits-input" min="1" max="500" step="1" placeholder="e.g. 80">
+          </div>
+          <button class="btn btn-primary" id="calculate-target-btn">Calculate</button>
+        </div>
+        <div id="target-result" class="target-result hidden"></div>
+      </div>
+
+      <button class="btn btn-danger" id="reset-whatif-btn">🗑 Reset Simulation</button>
+    </section>
+  </main>
+
+  <!-- ═══════ Footer ═══════ -->
+  <footer>
+    <button class="btn btn-danger-outline" id="clear-all-btn">🗑 Clear All Data</button>
+  </footer>
+
+  <!-- ═══════ Confirmation Modal ═══════ -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-message">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
